@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Estudos — Ago/2026</title>
+<style>
+  :root {
+    --paper: #f6f3ec;
+    --ink: #2b2620;
+    --ink-soft: #6b6255;
+    --line: #d8d0c0;
+    --moss: #4d5d43;
+    --moss-soft: #e4e8de;
+    --rust: #a8532f;
+    --gold: #b8893a;
+    --done-bg: #eef1e8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    padding: 32px 16px 80px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin: 0 0 6px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .meta {
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .progress-block {
+    margin: 24px 0 32px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .progress-count {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--moss);
+  }
+
+  .progress-track {
+    height: 8px;
+    background: var(--moss-soft);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--moss);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .objective {
+    margin-bottom: 36px;
+  }
+
+  .objective-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .obj-tag {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.06em;
+  }
+
+  .obj-tag.ic { background: var(--rust); color: #fff; }
+  .obj-tag.artigo { background: var(--moss); color: #fff; }
+
+  .objective h2 {
+    font-size: 19px;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .objective-sub {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 4px 0 16px;
+    font-style: italic;
+  }
+
+  .day-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: #efe9db;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .day-date {
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .day-hours {
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+
+  ul.tasks {
+    list-style: none;
+    margin: 0;
+    padding: 6px 6px;
+  }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .task:hover { background: #f3efe4; }
+
+  .task.done { background: var(--done-bg); }
+  .task.done:hover { background: #e6ebe0; }
+
+  .checkbox {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--ink-soft);
+    border-radius: 3px;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+  }
+
+  .task.done .checkbox {
+    background: var(--moss);
+    border-color: var(--moss);
+  }
+
+  .checkbox svg {
+    width: 11px;
+    height: 11px;
+    opacity: 0;
+  }
+
+  .task.done .checkbox svg { opacity: 1; }
+
+  .task-text {
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  .task-title {
+    font-weight: 600;
+  }
+
+  .task.done .task-title,
+  .task.done .task-detail {
+    text-decoration: line-through;
+    color: var(--ink-soft);
+  }
+
+  .task-detail {
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .gap-note {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    text-align: center;
+    padding: 10px 0;
+    letter-spacing: 0.04em;
+  }
+
+  .buffer-card {
+    border-style: dashed;
+    background: #fbf9f4;
+  }
+
+  .reset-btn {
+    display: block;
+    margin: 40px auto 0;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 8px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  .reset-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+  .loading-note {
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Mestrado &middot; Iniciação Científica</p>
+    <h1>Plano de Estudos</h1>
+    <div class="meta">
+      <span>15 &rarr; 29 de agosto</span>
+      <span>&middot;</span>
+      <span>Prazo real: 31/08</span>
+      <span>&middot;</span>
+      <span>Meta: 29/08</span>
+    </div>
+  </header>
+
+  <div class="progress-block">
+    <div class="progress-top">
+      <span class="progress-label">Progresso geral</span>
+      <span class="progress-count" id="progress-count">0 / 0</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div id="content" class="loading-note">Carregando plano…</div>
+
+  <button class="reset-btn" id="reset-btn">reiniciar progresso</button>
+
+</div>
+
+<script>
+const plan = [
+  {
+    obj: "ic",
+    objLabel: "Objetivo 2 · Relatório de IC",
+    objSub: "Fechar em um único dia — 15/08",
+    days: [
+      {
+        date: "15/08 — sexta",
+        hours: "08:00–12:00",
+        tasks: [
+          { id: "ic-1", title: "Leitura seletiva de Rajagopalan (2013)", detail: "Ler buscando conexões diretas com os resultados já obtidos — não é leitura exploratória." },
+          { id: "ic-2", title: "Redigir o diálogo teoria–resultados", detail: "2–3 conceitos bem aplicados valem mais que cobertura exaustiva do texto." },
+          { id: "ic-3", title: "Revisão final e formatação", detail: "Checagem de coesão e normas — depois, enviar." },
+          { id: "ic-4", title: "Entregar relatório", detail: "Objetivo 2 encerrado." }
+        ]
+      }
+    ]
+  },
+  {
+    obj: "artigo",
+    objLabel: "Objetivo 1 · Artigo — cooperação autor-leitor no conto",
+    objSub: "Teoria e Crítica da Literatura",
+    days: [
+      {
+        date: "16/08 — sábado",
+        hours: "08:00–12:00 · 14:00–18:00",
+        tasks: [
+          { id: "art-1", title: "Seis Passeios — caps. 1 e 2", detail: "Leitor-modelo de segundo nível." },
+          { id: "art-2", title: "Seis Passeios — cap. 6", detail: "Protocolos ficcionais, narrativa natural/artificial." },
+          { id: "art-3", title: "Subject to Change — início (caps. 4–5)", detail: "Arachnologies e Changing the Subject — o que der tempo." }
+        ]
+      },
+      {
+        date: "17/08 — domingo",
+        hours: "10:00–11:30 · 16:00–19:00",
+        tasks: [
+          { id: "art-4", title: "Subject to Change — continuação", detail: "Bloco da manhã, antes da cópia chegar." },
+          { id: "art-5", title: "Cópia de Lector in Fabula chega", detail: "Marco do dia." },
+          { id: "art-6", title: "Lector in Fabula — cap. 3", detail: "Leitor-modelo / autor-modelo, já grifando na cópia própria." }
+        ]
+      },
+      {
+        date: "19/08 — terça",
+        hours: "07:00–11:00",
+        tasks: [
+          { id: "art-7", title: "Terminar Subject to Change, se pendente", detail: "" },
+          { id: "art-8", title: "Lector in Fabula — caps. 6, 7 e 9", detail: "Narração, passeio inferencial, limites da interpretação." }
+        ]
+      }
+    ]
+  }
+];
+
+const gapNote = { after: "19/08 — terça", text: "◆ 20–23/08 — sem sessão programada. Use só para revisar fichamentos, não para leitura nova." };
+
+const bufferDay = {
+  date: "24/08 — segunda",
+  hours: "10:00–11:30 · 16:00–19:00",
+  buffer: true,
+  tasks: [
+    { id: "art-9", title: "Buffer de leitura", detail: "Só se sobrou algo de Seis Passeios / Subject to Change / Lector in Fabula." },
+    { id: "art-10", title: "Início da escrita — Introdução do artigo", detail: "Contextualização de Helena Parente Cunha e do conto, já com a nota biobibliográfica politizada." }
+  ]
+};
+
+const writingDays = [
+  {
+    date: "26/08 — quarta",
+    hours: "07:00–11:00",
+    tasks: [
+      { id: "art-11", title: "Seção sobre cooperação interpretativa em Eco", detail: "Aplicada ao conto — reaproveitar e adaptar o rascunho da seção 5.1 já feito." }
+    ]
+  },
+  {
+    date: "28/08 — sexta",
+    hours: "07:00–11:00 · 13:00–18:00",
+    tasks: [
+      { id: "art-12", title: "Seção 'por que Eco não basta'", detail: "Miller como espinha dorsal, Showalter como moldura histórica." },
+      { id: "art-13", title: "Fechar análise do conto + considerações finais", detail: "" },
+      { id: "art-14", title: "Primeira revisão de corpo inteiro", detail: "Meta do dia: versão completa, ainda que não polida." }
+    ]
+  },
+  {
+    date: "29/08 — sábado",
+    hours: "07:00–11:00 · 13:00–18:00",
+    tasks: [
+      { id: "art-15", title: "Revisão fina do artigo", detail: "Coesão, normas ABNT, citações." },
+      { id: "art-16", title: "Entregar / concluir artigo", detail: "Objetivo 1 encerrado." }
+    ]
+  }
+];
+
+plan[1].days.push(bufferDay, ...writingDays);
+
+function allTaskIds() {
+  const ids = [];
+  plan.forEach(o => o.days.forEach(d => d.tasks.forEach(t => ids.push(t.id))));
+  return ids;
+}
+
+// ADAPTADO PARA USO FORA DO CLAUDE:
+// window.storage só existe dentro do ambiente de artifacts do Claude.
+// localStorage é a API padrão do navegador — funciona em qualquer lugar
+// (arquivo local, GitHub Pages, Netlify, embed no Notion, etc).
+// A troca é direta porque localStorage também guarda pares chave-valor,
+// só que de forma síncrona (sem await) e sempre como string.
+
+function loadState() {
+  const state = {};
+  try {
+    const saved = localStorage.getItem('plano-estudos-checks');
+    if (saved) Object.assign(state, JSON.parse(saved));
+  } catch (e) {
+    // ainda não há progresso salvo neste navegador
+  }
+  return state;
+}
+
+function saveState(state) {
+  try {
+    localStorage.setItem('plano-estudos-checks', JSON.stringify(state));
+  } catch (e) {
+    console.error('Falha ao salvar progresso', e);
+  }
+}
+
+let checkState = {};
+
+function renderDayCard(day) {
+  const cls = day.buffer ? 'day-card buffer-card' : 'day-card';
+  const tasksHtml = day.tasks.map(t => {
+    const done = checkState[t.id];
+    return `
+      <li class="task ${done ? 'done' : ''}" data-id="${t.id}">
+        <span class="checkbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+        <span class="task-text">
+          <span class="task-title">${t.title}</span>
+          ${t.detail ? `<div class="task-detail">${t.detail}</div>` : ''}
+        </span>
+      </li>`;
+  }).join('');
+
+  return `
+    <div class="${cls}">
+      <div class="day-header">
+        <span class="day-date">${day.date}</span>
+        <span class="day-hours">${day.hours}</span>
+      </div>
+      <ul class="tasks">${tasksHtml}</ul>
+    </div>`;
+}
+
+function render() {
+  const container = document.getElementById('content');
+  let html = '';
+
+  plan.forEach(objective => {
+    html += `
+      <div class="objective">
+        <div class="objective-title">
+          <span class="obj-tag ${objective.obj}">${objective.obj === 'ic' ? 'IC' : 'ARTIGO'}</span>
+          <h2>${objective.objLabel}</h2>
+        </div>
+        <p class="objective-sub">${objective.objSub}</p>`;
+
+    objective.days.forEach(day => {
+      html += renderDayCard(day);
+      if (day.date === gapNote.after) {
+        html += `<div class="gap-note">${gapNote.text}</div>`;
+      }
+    });
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+  container.classList.remove('loading-note');
+
+  document.querySelectorAll('.task').forEach(el => {
+    el.addEventListener('click', () => toggleTask(el.dataset.id));
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const ids = allTaskIds();
+  const done = ids.filter(id => checkState[id]).length;
+  document.getElementById('progress-count').textContent = `${done} / ${ids.length}`;
+  const pct = ids.length ? (done / ids.length) * 100 : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function toggleTask(id) {
+  checkState[id] = !checkState[id];
+  render();
+  saveState(checkState);
+}
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  checkState = {};
+  render();
+  saveState(checkState);
+});
+
+// localStorage é síncrono, então nem precisamos mais de async/await aqui
+checkState = loadState();
+render();
+</script>
+</body>
+</html>
